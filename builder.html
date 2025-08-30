@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Builder | Seraty</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-file-contract"></i>
+            <h1>Seraty</h1>
+        </div>
+        <div class="actions">
+            <!-- Add payment status indicator -->
+            <span id="payment-status" class="payment-badge">
+                <i class="fas fa-lock"></i> Premium
+            </span>
+            <button id="export-pdf" class="btn secondary">
+                <i class="fas fa-download"></i> Export PDF
+            </button>
+        </div>
+    </div>
+</nav>
+
+    <main class="builder-container">
+        <div class="form-column">
+            <div class="form-header">
+                <h2><i class="fas fa-edit"></i> Build Your Resume</h2>
+                <p>Complete all sections for the best results</p>
+            </div>
+            
+            <div class="form-sections">
+                <!-- Personal Details -->
+                <div class="form-section active" id="personal-section">
+                    <div class="section-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Personal Details</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="job-title">Professional Title *</label>
+                        <input type="text" id="job-title" placeholder="Senior Product Designer" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="San Francisco, CA">
+                        </div>
+                        <div class="form-group">
+                            <label for="website">Website/Portfolio</label>
+                            <input type="url" id="website" placeholder="https://yourportfolio.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn URL</label>
+                        <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="summary">Professional Summary *</label>
+                        <textarea id="summary" placeholder="Experienced professional with 5+ years..." required></textarea>
+                        <p class="hint">3-4 sentences highlighting your key achievements</p>
+                    </div>
+                </div>
+                
+                <!-- Work Experience -->
+                <div class="form-section" id="experience-section">
+                    <div class="section-header">
+                        <i class="fas fa-briefcase"></i>
+                        <h3>Work Experience</h3>
+                    </div>
+                    
+                    <div class="experience-tabs" id="work-tabs">
+                        <!-- Tabs will be generated here -->
+                    </div>
+                    
+                    <div class="entries" id="work-entries">
+                        <div class="entry active">
+                            <div class="entry-header">
+                                <h4>Experience #1</h4>
+                                <button type="button" class="btn icon remove-entry">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Job Title *</label>
+                                <input type="text" class="position" placeholder="Senior Product Designer" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Company *</label>
+                                <input type="text" class="company" placeholder="Google" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Start Date *</label>
+                                    <input type="month" class="start-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date</label>
+                                    <input type="month" class="end-date">
+                                    <div class="checkbox-group">
+                                        <input type="checkbox" id="current-1" class="current">
+                                        <label for="current-1">I currently work here</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" class="job-location" placeholder="City, Country">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Description *</label>
+                                <textarea class="description" placeholder="Describe your responsibilities and achievements..." required></textarea>
+                                <p class="hint">Use bullet points for achievements with quantifiable results</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="add-button-container">
+                        <button type="button" id="add-work" class="btn secondary">
+                            <i class="fas fa-plus"></i> Add Experience
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Education -->
+                <div class="form-section" id="education-section">
+                    <div class="section-header">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>Education</h3>
+                    </div>
+                    
+                    <div class="education-tabs" id="education-tabs">
+                        <!-- Tabs will be generated here -->
+                    </div>
+                    
+                    <div class="entries" id="education-entries">
+                        <div class="entry active">
+                            <div class="entry-header">
+                                <h4>Education #1</h4>
+                                <button type="button" class="btn icon remove-entry">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Degree / Program *</label>
+                                <input type="text" class="degree" placeholder="Master of Business Administration" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Institution *</label>
+                                <input type="text" class="institution" placeholder="Stanford University" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Start Date</label>
+                                    <input type="month" class="ed-start-date">
+                                </div>
+                                <div class="form-group">
+                                    <label>End Date (or expected)</label>
+                                    <input type="month" class="ed-end-date">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" class="ed-location" placeholder="City, Country">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="ed-description" placeholder="Relevant coursework, achievements..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="add-button-container">
+                        <button type="button" id="add-education" class="btn secondary">
+                            <i class="fas fa-plus"></i> Add Education
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Skills -->
+                <div class="form-section" id="skills-section">
+                    <div class="section-header">
+                        <i class="fas fa-star"></i>
+                        <h3>Skills</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="professional-skills">Professional Skills *</label>
+                        <textarea id="professional-skills" placeholder="Project Management&#10;Financial Analysis&#10;Data Visualization" required></textarea>
+                        <p class="hint">List 6-8 key skills relevant to your target position</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="technical-skills">Technical Skills</label>
+                        <textarea id="technical-skills" placeholder="Python&#10;SQL&#10;Tableau&#10;Adobe Creative Suite"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="languages">Languages</label>
+                        <textarea id="languages" placeholder="English (Native)&#10;Spanish (Fluent)&#10;French (Intermediate)"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-navigation">
+                <button id="prev-section" class="btn secondary">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button id="next-section" class="btn primary">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="preview-column">
+            <div class="preview-header">
+                <h2><i class="fas fa-eye"></i> Resume Preview</h2>
+                <p>Your changes appear here as you type</p>
+            </div>
+            <div id="cv-preview">
+                <!-- CV preview will be generated here -->
+            </div>
+        </div>
+    </main>
+    <section class="payment-section">
+    <div class="container">
+        <div class="payment-card">
+            <h2><i class="fas fa-crown"></i> Unlock Premium Features</h2>
+            <p>Get full access to download your resume as PDF</p>
+            <div class="pricing">
+                <div class="price">$9.99</div>
+                <div class="features">
+                    <p><i class="fas fa-check-circle"></i> Professional PDF Download</p>
+                    <p><i class="fas fa-check-circle"></i> No Watermarks</p>
+                    <p><i class="fas fa-check-circle"></i> Unlimited Edits</p>
+                </div>
+            </div>
+            <div id="paypal-button-container"></div>
+            <p class="payment-note">Secure payment processed by PayPal</p>
+        </div>
+    </div>
+</section>
+
+    <script src="https://raw.githack.com/eKoopmans/html2pdf/master/dist/html2pdf.bundle.min.js"></script>
+    <script src="js/builder.js"></script>
+</body>
+</html>
